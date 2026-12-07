@@ -1,0 +1,196 @@
+/* LiquidGlass — GTK4 / libadwaita (oscuro)
+ * Se carga desde ~/.config/gtk-4.0/gtk.css encima del tema activo.
+ * GTK no desenfoca lo que hay detrás de la ventana: el vidrio aquí es
+ * translucidez + borde especular, con ventanas casi opacas (0.96) por preferencia del usuario.
+ */
+
+/* Colores con nombre (libadwaita y Yaru GTK4) */
+@define-color window_bg_color rgba(30, 30, 38, 0.96);
+@define-color view_bg_color rgba(24, 24, 31, 0.97);
+@define-color headerbar_bg_color rgba(30, 30, 38, 0);
+@define-color headerbar_backdrop_color rgba(30, 30, 38, 0);
+@define-color headerbar_border_color rgba(255, 255, 255, 0);
+@define-color headerbar_shade_color rgba(0, 0, 0, 0);
+@define-color sidebar_bg_color rgba(40, 40, 50, 0.90);
+@define-color sidebar_backdrop_color rgba(40, 40, 50, 0.88);
+@define-color sidebar_shade_color rgba(0, 0, 0, 0.12);
+@define-color secondary_sidebar_bg_color rgba(36, 36, 45, 0.88);
+@define-color secondary_sidebar_backdrop_color rgba(36, 36, 45, 0.86);
+@define-color card_bg_color rgba(255, 255, 255, 0.08);
+@define-color card_shade_color rgba(0, 0, 0, 0.18);
+@define-color popover_bg_color rgba(40, 40, 50, 0.92);
+@define-color dialog_bg_color rgba(38, 38, 47, 0.94);
+
+/* Mismos valores como variables (libadwaita >= 1.6) */
+:root {
+  --window-bg-color: rgba(30, 30, 38, 0.96);
+  --view-bg-color: rgba(24, 24, 31, 0.97);
+  --headerbar-bg-color: rgba(30, 30, 38, 0);
+  --headerbar-backdrop-color: rgba(30, 30, 38, 0);
+  --headerbar-border-color: rgba(255, 255, 255, 0);
+  --headerbar-shade-color: rgba(0, 0, 0, 0);
+  --sidebar-bg-color: rgba(40, 40, 50, 0.90);
+  --sidebar-backdrop-color: rgba(40, 40, 50, 0.88);
+  --sidebar-shade-color: rgba(0, 0, 0, 0.12);
+  --secondary-sidebar-bg-color: rgba(36, 36, 45, 0.88);
+  --secondary-sidebar-backdrop-color: rgba(36, 36, 45, 0.86);
+  --card-bg-color: rgba(255, 255, 255, 0.08);
+  --card-shade-color: rgba(0, 0, 0, 0.18);
+  --popover-bg-color: rgba(40, 40, 50, 0.92);
+  --dialog-bg-color: rgba(38, 38, 47, 0.94);
+}
+
+/* ---------- Ventana ---------- */
+/* Ptyxis queda fuera: pinta su propio fondo con la opacidad del perfil. */
+window.background:not(.ptyxis-window) {
+  background-color: rgba(30, 30, 38, 0.96);
+}
+
+window.csd {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14),
+              0 18px 48px rgba(0, 0, 0, 0.45);
+}
+
+window.csd:backdrop {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09),
+              0 10px 28px rgba(0, 0, 0, 0.30);
+}
+
+/* ---------- Barra de título ---------- */
+headerbar {
+  background-color: transparent;
+  background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0));
+  border-bottom-color: transparent;
+  box-shadow: none;
+}
+
+headerbar button.flat:hover,
+headerbar menubutton.flat > button:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+windowcontrols > button > image {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+windowcontrols > button:hover > image {
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+/* ---------- Barras laterales ---------- */
+.sidebar-pane,
+.navigation-sidebar,
+placessidebar {
+  background-color: transparent;
+}
+
+/* ---------- Botones y entradas ---------- */
+
+button:not(.flat):not(.suggested-action):not(.destructive-action):not(.opaque):not(.image-button):not(.titlebutton) {
+  background-color: rgba(255, 255, 255, 0.10);
+  background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0) 60%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22),
+              inset 0 -1px 0 rgba(0, 0, 0, 0.18);
+}
+
+button:not(.flat):not(.suggested-action):not(.destructive-action):not(.opaque):not(.image-button):not(.titlebutton):hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+button:not(.flat):not(.suggested-action):not(.destructive-action):not(.opaque):not(.image-button):not(.titlebutton):active,
+button:not(.flat):not(.suggested-action):not(.destructive-action):not(.opaque):not(.image-button):not(.titlebutton):checked {
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+/* En barras de título y de herramientas libadwaita pinta todos los botones planos
+ * aunque no lleven .flat. Sin esto, los de texto/flecha recibían el vidrio de arriba
+ * y los de icono no, y la fila quedaba despareja. */
+headerbar button:not(.flat):not(.suggested-action):not(.destructive-action):not(.opaque):not(.image-button):not(.titlebutton):not(.raised),
+.toolbar button:not(.flat):not(.suggested-action):not(.destructive-action):not(.opaque):not(.image-button):not(.titlebutton):not(.raised) {
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+}
+
+headerbar button:not(.flat):not(.suggested-action):not(.destructive-action):not(.opaque):not(.image-button):not(.titlebutton):not(.raised):hover,
+.toolbar button:not(.flat):not(.suggested-action):not(.destructive-action):not(.opaque):not(.image-button):not(.titlebutton):not(.raised):hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+headerbar button:not(.flat):not(.suggested-action):not(.destructive-action):not(.opaque):not(.image-button):not(.titlebutton):not(.raised):active,
+headerbar button:not(.flat):not(.suggested-action):not(.destructive-action):not(.opaque):not(.image-button):not(.titlebutton):not(.raised):checked,
+.toolbar button:not(.flat):not(.suggested-action):not(.destructive-action):not(.opaque):not(.image-button):not(.titlebutton):not(.raised):active,
+.toolbar button:not(.flat):not(.suggested-action):not(.destructive-action):not(.opaque):not(.image-button):not(.titlebutton):not(.raised):checked {
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+button.suggested-action,
+button.destructive-action {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+entry,
+spinbutton,
+searchbar > revealer > box entry {
+  background-color: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* ---------- Tarjetas y listas ---------- */
+.card,
+list.boxed-list,
+list.boxed-list-separate > row,
+list.content {
+  background-color: rgba(255, 255, 255, 0.08);
+  background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0) 50%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18),
+              inset 0 -1px 0 rgba(0, 0, 0, 0.16),
+              0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+/* ---------- Popovers y menús ---------- */
+popover > contents,
+popover.menu > contents {
+  background-color: rgba(40, 40, 50, 0.92);
+  background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 45%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22),
+              0 10px 32px rgba(0, 0, 0, 0.40);
+}
+
+popover > arrow {
+  background-color: rgba(40, 40, 50, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+tooltip {
+  background-color: rgba(34, 34, 42, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+/* ---------- Diálogos ---------- */
+
+dialog-host > dialog.floating sheet {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14),
+              0 18px 48px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Pestañas, interruptores, barras ---------- */
+
+switch {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+switch > slider {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+scale > trough,
+progressbar > trough {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+toast {
+  background-color: rgba(34, 34, 42, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}

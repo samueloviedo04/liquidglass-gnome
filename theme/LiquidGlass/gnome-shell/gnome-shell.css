@@ -1,0 +1,195 @@
+/* LiquidGlass — tema de GNOME Shell (oscuro)
+ * Base: Yaru-dark. Aquí solo van las reglas que la sobrescriben.
+ *
+ * Dos niveles de vidrio:
+ *  - fino  (alfa bajo):  superficies con desenfoque y refracción de Blur my
+ *                        Shell (panel, dock, overview, menús, notificaciones,
+ *                        diálogos, OSD). Ver blur-pipelines.gvariant.
+ *  - denso (alfa alto):  superficies sin desenfoque detrás (etiquetas del dock).
+ */
+@import url("/usr/share/gnome-shell/theme/Yaru-dark/gnome-shell.css");
+
+/* ---------- Panel superior ---------- */
+#panel {
+  background-color: rgba(20, 20, 26, 0.20) !important;
+  box-shadow: inset 0 -1px 0 0 rgba(255, 255, 255, 0.08); }
+  #panel:overview {
+    background-color: transparent !important;
+    box-shadow: none; }
+  #panel.unlock-screen,
+  #panel.login-screen {
+    background-color: transparent !important;
+    box-shadow: none; }
+    #panel .panel-button:focus, #panel .panel-button:hover {
+      box-shadow: inset 0 0 0 100px rgba(255, 255, 255, 0.14); }
+    #panel .panel-button:active, #panel .panel-button:checked {
+      box-shadow: inset 0 0 0 100px rgba(255, 255, 255, 0.22); }
+      #panel .panel-button:active:hover, #panel .panel-button:checked:hover {
+        box-shadow: inset 0 0 0 100px rgba(255, 255, 255, 0.28); }
+
+/* ---------- Menús emergentes ---------- */
+.popup-menu-content, .candidate-popup-content {
+  padding: 8px;
+  background-color: rgba(34, 34, 42, 0.46);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(62, 62, 78, 0.50);
+  background-gradient-end: rgba(24, 24, 32, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: none; }
+  .popup-menu-item:hover, .popup-menu-item:selected, .popup-menu-item:checked {
+    background-color: rgba(255, 255, 255, 0.12); }
+  .popup-menu-item:active {
+    background-color: rgba(255, 255, 255, 0.18); }
+    .popup-menu-item:active:hover {
+      background-color: rgba(255, 255, 255, 0.22); }
+
+.popup-sub-menu {
+  background-color: rgba(255, 255, 255, 0.06); }
+
+.popup-separator-menu-item .popup-separator-menu-item-separator {
+  background-color: rgba(255, 255, 255, 0.12); }
+
+/* ---------- Ajustes rápidos ---------- */
+.quick-settings {
+  padding: 18px; }
+
+.quick-toggle {
+  background-color: rgba(255, 255, 255, 0.10);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.10); }
+
+.quick-toggle-has-menu .quick-toggle-arrow {
+  background-color: rgba(255, 255, 255, 0.10); }
+
+.quick-toggle-menu {
+  background-color: rgba(48, 48, 58, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.14); }
+
+.quick-slider .slider {
+  -barlevel-height: 6px;
+  -barlevel-background-color: rgba(255, 255, 255, 0.16); }
+
+/* ---------- Calendario y lista de notificaciones ---------- */
+
+.message-list {
+  border-color: rgba(255, 255, 255, 0.10); }
+
+.message {
+  background-color: rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.10); }
+
+.events-button,
+.world-clocks-button,
+.weather-button {
+  background-color: rgba(255, 255, 255, 0.07); }
+
+/* Notificación flotante */
+.message.notification-banner {
+  background-color: rgba(34, 34, 42, 0.50);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(62, 62, 78, 0.54);
+  background-gradient-end: rgba(24, 24, 32, 0.46);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: none;
+  margin: 8px; }
+
+/* ---------- Diálogos, OSD, cambiador de ventanas ---------- */
+.modal-dialog {
+  background-color: rgba(34, 34, 42, 0.56);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(62, 62, 78, 0.60);
+  background-gradient-end: rgba(24, 24, 32, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: none; }
+
+.switcher-list,
+.osd-window,
+.workspace-switcher,
+.screenshot-ui-panel,
+.resize-popup {
+  background-color: rgba(34, 34, 42, 0.48);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(62, 62, 78, 0.52);
+  background-gradient-end: rgba(24, 24, 32, 0.44);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: none; }
+
+.tile-preview {
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.30); }
+
+/* ---------- Overview (fondo desenfocado por Blur my Shell) ---------- */
+.search-entry {
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12); }
+  .search-entry:hover, .search-entry:focus {
+    background-color: rgba(255, 255, 255, 0.17); }
+
+.search-section-content {
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12); }
+
+.app-folder {
+  background-color: rgba(255, 255, 255, 0.10);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12); }
+
+.app-folder-dialog {
+  background-color: rgba(40, 40, 50, 0.62);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16); }
+
+.workspace-thumbnails .workspace-thumbnail {
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16); }
+
+/* ---------- Dash / Ubuntu Dock ---------- */
+
+
+#dashtodockContainer.bottom #dash .dash-background {
+  margin-bottom: 8px; }
+
+.dash-item-container .overview-tile:hover .overview-icon,
+.dash-item-container .overview-tile.focused .overview-icon,
+.dash-item-container .show-apps:hover .overview-icon {
+  background-color: rgba(255, 255, 255, 0.16); }
+
+.dash-label {
+  background-color: rgba(34, 34, 42, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  padding: 4px 12px; }
+
+#dash .dash-separator,
+#dashtodockContainer #dash .dash-separator {
+  background-color: rgba(255, 255, 255, 0.16); }
+
+/* Dock estilo iOS */
+
+/* >>> LiquidGlass params (generado por configurar.py, no editar) */
+#panel {
+  background-color: rgba(20, 20, 26, 0.49) !important; }
+
+.popup-menu-content, .candidate-popup-content {
+  background-color: rgba(34, 34, 42, 0.04);
+  background-gradient-start: rgba(62, 62, 78, 0.08);
+  background-gradient-end: rgba(24, 24, 32, 0.00);
+  border: 1px solid rgba(255, 255, 255, 0.53); }
+
+.message.notification-banner {
+  background-color: rgba(34, 34, 42, 0.50);
+  background-gradient-start: rgba(62, 62, 78, 0.54);
+  background-gradient-end: rgba(24, 24, 32, 0.46);
+  border: 1px solid rgba(255, 255, 255, 0.53); }
+
+.modal-dialog {
+  background-color: rgba(34, 34, 42, 0.56);
+  background-gradient-start: rgba(62, 62, 78, 0.60);
+  background-gradient-end: rgba(24, 24, 32, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.53); }
+
+.switcher-list, .osd-window, .workspace-switcher, .screenshot-ui-panel, .resize-popup {
+  background-color: rgba(34, 34, 42, 0.48);
+  background-gradient-start: rgba(62, 62, 78, 0.52);
+  background-gradient-end: rgba(24, 24, 32, 0.44);
+  border: 1px solid rgba(255, 255, 255, 0.53); }
+
+/* <<< LiquidGlass params */

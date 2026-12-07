@@ -1,0 +1,99 @@
+/* LiquidGlass — GTK3 (oscuro)
+ * Se carga desde ~/.config/gtk-3.0/gtk.css encima de Yaru.
+ * Más conservador que GTK4: muchas apps GTK3 dibujan sus propios fondos.
+ */
+
+/* ---------- Ventana ---------- */
+window.background.csd,
+dialog.background.csd {
+  background-color: rgba(30, 30, 38, 0.96);
+}
+
+decoration {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14),
+              0 18px 48px rgba(0, 0, 0, 0.45);
+}
+
+decoration:backdrop {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09),
+              0 10px 28px rgba(0, 0, 0, 0.30);
+}
+
+/* ---------- Barra de título ---------- */
+headerbar,
+.titlebar:not(headerbar) {
+  background-color: rgba(38, 38, 47, 0.94);
+  background-image: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+headerbar button.titlebutton {
+  background-color: rgba(255, 255, 255, 0.12);
+  background-image: none;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+headerbar button.titlebutton:hover {
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+/* ---------- Barra lateral ---------- */
+.sidebar,
+placessidebar,
+placessidebar list {
+  background-color: rgba(40, 40, 50, 0.90);
+}
+
+/* ---------- Botones y entradas ---------- */
+
+button:not(.flat):not(.suggested-action):not(.destructive-action):not(.titlebutton) {
+  background-color: rgba(255, 255, 255, 0.10);
+  background-image: none;
+  border-color: rgba(255, 255, 255, 0.10);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+button:not(.flat):not(.suggested-action):not(.destructive-action):not(.titlebutton):hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+button:not(.flat):not(.suggested-action):not(.destructive-action):not(.titlebutton):active,
+button:not(.flat):not(.suggested-action):not(.destructive-action):not(.titlebutton):checked {
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+entry {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* ---------- Menús y popovers ---------- */
+menu,
+.menu,
+.context-menu {
+  background-color: rgba(40, 40, 50, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 6px;
+}
+
+popover.background {
+  background-color: rgba(40, 40, 50, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.40);
+}
+
+tooltip,
+tooltip.background {
+  background-color: rgba(34, 34, 42, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+/* ---------- Varios ---------- */
+
+scale trough,
+progressbar trough {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+

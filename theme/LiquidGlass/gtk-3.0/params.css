@@ -1,0 +1,34 @@
+/* Generado por configurar.py — no editar. */
+window.background.csd,
+dialog.background.csd {
+  background-color: rgba(30, 30, 38, 1.00);
+}
+
+decoration {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25),
+              0 18px 48px rgba(0, 0, 0, 0.45);
+}
+
+decoration:backdrop {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16),
+              0 10px 28px rgba(0, 0, 0, 0.30);
+}
+
+.sidebar,
+placessidebar,
+placessidebar list {
+  background-color: rgba(40, 40, 50, 0.93);
+}
+
+button:not(.flat):not(.suggested-action):not(.destructive-action):not(.titlebutton) {
+  background-color: rgba(255, 255, 255, 0.00);
+}
+
+button:not(.flat):not(.suggested-action):not(.destructive-action):not(.titlebutton):hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+button:not(.flat):not(.suggested-action):not(.destructive-action):not(.titlebutton):active,
+button:not(.flat):not(.suggested-action):not(.destructive-action):not(.titlebutton):checked {
+  background-color: rgba(255, 255, 255, 0.12);
+}

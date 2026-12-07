@@ -1,0 +1,41 @@
+/* Menú del escritorio (DING): Liquid Glass dibuja el fondo.
+   Se importa al final para ganar a params.css (window.background.csd opaco).
+   DING pone la clase .desktopmenu a la ventana solo después de mostrarla: aquí no se
+   cambia nada que altere su tamaño o la sombra (los márgenes que GTK reserva para ella),
+   o Mutter rechaza el submenú por quedar fuera de su ventana padre y cierra el menú. */
+window.background.csd.popup.desktopmenu,
+window.background.popup.desktopmenu,
+window.popup.desktopmenu,
+window.desktopmenu {
+  background-color: transparent;
+  background-image: none;
+}
+
+/* Mismas extensiones que Yaru (0 1px 2px, 0 0 0 1px), pero invisibles. */
+window.csd.popup.desktopmenu decoration {
+  box-shadow: 0 1px 2px transparent, 0 0 0 1px transparent;
+  border-radius: 20px;
+}
+
+menu.desktopmenu,
+.desktopmenu.menu {
+  background-color: transparent;
+  background-image: none;
+  border: none;
+  box-shadow: none;
+  border-radius: 20px;
+  padding: 8px 6px;
+}
+
+menu.desktopmenu menuitem {
+  border-radius: 12px;
+  color: #ffffff;
+}
+
+menu.desktopmenu menuitem:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+menu.desktopmenu separator {
+  background-color: rgba(255, 255, 255, 0.18);
+}
