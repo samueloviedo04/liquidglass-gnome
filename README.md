@@ -6,7 +6,7 @@ Mi configuración de escritorio estilo "liquid glass" para GNOME (probada en Ubu
 - **Extensión** [Liquid Glass](https://github.com/ryohsuke1231/liquid-glass) (`liquid-glass@thinkingcoding1231.gmail.com`) **con parches propios** (ver abajo).
 - **Ajustes** de la extensión, del dock (Ubuntu Dock / Dash to Dock) y de User Themes, exportados con `dconf`.
 
-![Menú del escritorio y Archivos con LiquidGlass](screenshots/escritorio.png)
+![Archivos y dock con LiquidGlass](screenshots/archivos.png)
 
 ## Requisitos
 
