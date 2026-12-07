@@ -43,6 +43,8 @@ CSS
 /* LiquidGlass */
 @import url("file://$THEME_DST/gtk-4.0/liquid-glass.css");
 @import url("file://$THEME_DST/gtk-4.0/params.css");
+@import url("file://$THEME_DST/gtk-4.0/nautilus-glass.css");
+@import url("file://$THEME_DST/gtk-4.0/ptyxis-glass.css");
 CSS
   echo "  CSS de GTK enlazado"
 
@@ -61,6 +63,13 @@ phase2() {
   dconf load /org/gnome/shell/extensions/liquid-glass/ < "$REPO/settings/liquid-glass.ini"
   dconf load /org/gnome/shell/extensions/dash-to-dock/ < "$REPO/settings/dash-to-dock.ini"
   dconf load /org/gnome/shell/extensions/user-theme/ < "$REPO/settings/user-theme.ini"
+  # Perfil por defecto de Ptyxis: opacidad y paleta.
+  P="$(gsettings get org.gnome.Ptyxis default-profile-uuid 2>/dev/null | tr -d "'")"
+  if [ -n "$P" ] && [ -f "$REPO/settings/ptyxis-profile.ini" ]; then
+    while IFS='=' read -r k v; do
+      [ -n "$k" ] && dconf write "/org/gnome/Ptyxis/Profiles/$P/$k" "$v"
+    done < "$REPO/settings/ptyxis-profile.ini"
+  fi
   # User Themes solo recarga la hoja cuando cambia el nombre.
   dconf write /org/gnome/shell/extensions/user-theme/name "''"
   sleep 1

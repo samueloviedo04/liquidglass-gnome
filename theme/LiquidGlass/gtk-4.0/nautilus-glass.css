@@ -1,0 +1,95 @@
+/* Nautilus 50 marca su ventana (AdwApplicationWindow) con la clase .view; no tiene
+   una clase propia. Otras apps casi nunca la ponen en la ventana misma. */
+
+/* Archivos (Nautilus) con Liquid Glass: la extensión dibuja el vidrio detrás de la
+   ventana; aquí se vuelven translúcidos los colores de libadwaita, solo en Nautilus.
+   libadwaita pinta con variables (--window-bg-color, --sidebar-bg-color...): se
+   redefinen en la ventana y todo lo de dentro las hereda. Los selectores llevan
+   .background para ganar a params.css (window.background:not(.ptyxis-window)). */
+
+/* ---------- Modo oscuro ----------
+   El tinte oscuro lo pone la extensión (application-tint-*, igual que el menú del
+   escritorio): aquí el fondo queda transparente para no sumar capas. */
+@media (prefers-color-scheme: dark) {
+  window.view,
+  window.background.view,
+  window.background.csd.view {
+    --window-bg-color: transparent;
+    --view-bg-color: transparent;
+    --headerbar-bg-color: transparent;
+    --headerbar-backdrop-color: transparent;
+    --headerbar-shade-color: transparent;
+    --sidebar-bg-color: rgba(255, 255, 255, 0.04);
+    --sidebar-backdrop-color: rgba(255, 255, 255, 0.03);
+    --sidebar-shade-color: transparent;
+    --secondary-sidebar-bg-color: transparent;
+    --card-bg-color: rgba(255, 255, 255, 0.06);
+    background-color: transparent;
+  }
+  window.view .navigation-sidebar row:selected {
+    background-color: rgba(255, 255, 255, 0.12);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  }
+  window.view gridview > child:hover,
+  window.view gridview > child:selected {
+    background-color: rgba(255, 255, 255, 0.10);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  }
+}
+
+/* ---------- Modo claro ---------- */
+@media (prefers-color-scheme: light) {
+  window.view,
+  window.background.view,
+  window.background.csd.view {
+    --window-bg-color: rgba(250, 250, 252, 0.42);
+    --window-fg-color: #1d1d22;
+    --view-bg-color: transparent;
+    --view-fg-color: #1d1d22;
+    --headerbar-bg-color: transparent;
+    --headerbar-backdrop-color: transparent;
+    --headerbar-shade-color: transparent;
+    --sidebar-bg-color: rgba(255, 255, 255, 0.30);
+    --sidebar-backdrop-color: rgba(255, 255, 255, 0.26);
+    --sidebar-shade-color: transparent;
+    --secondary-sidebar-bg-color: rgba(255, 255, 255, 0.30);
+    --card-bg-color: rgba(255, 255, 255, 0.40);
+    background-color: rgba(250, 250, 252, 0.42);
+    color: #1d1d22;
+  }
+  window.view .navigation-sidebar row:selected {
+    background-color: rgba(255, 255, 255, 0.55);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.70);
+  }
+  window.view gridview > child:hover,
+  window.view gridview > child:selected {
+    background-color: rgba(255, 255, 255, 0.45);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.65);
+  }
+}
+
+/* Lo que pinta un fondo propio en vez de usar las variables. */
+window.view .view,
+window.view gridview,
+window.view columnview,
+window.view listview,
+window.view scrolledwindow,
+window.view toolbarview,
+window.view headerbar,
+window.view .top-bar,
+window.view .bottom-bar,
+window.view .content-pane {
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+}
+
+window.view .navigation-sidebar,
+window.view .sidebar-pane {
+  background-color: var(--sidebar-bg-color);
+}
+
+window.view .navigation-sidebar row,
+window.view gridview > child {
+  border-radius: 12px;
+}
