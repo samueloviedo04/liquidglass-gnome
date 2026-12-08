@@ -64,7 +64,8 @@ class LabelGrowth {
       scale: () => 1,
       source: () => this._source(),
       button: () => actorRect(this._source()),
-      expand: () => 0,
+      // Air past the label, so its text sits inside the glass rather than on the rim's gloss.
+      expand: () => 14,
       radius: () => settings.get_double('panel-menu-corner-radius'),
       intervalMs: () => settings.get_int('panel-menu-animation-interval-ms'),
       speed: () => settings.get_double('panel-menu-morph-speed'),
